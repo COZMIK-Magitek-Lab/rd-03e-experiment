@@ -71,6 +71,14 @@ bool rd03e_read_buffer2() {
             }
             break;
         case 2:
+            // buffer_index == 0 indicates this is the first time case 2 has been entered, except after when this edge case is hit.
+            if (incoming_byte == 0xAA && buffer_index == 0) {
+                // The third byte, which should be the Status value was read as 0xAA, which is not a valid Status value.
+                // The first byte may have been a left over from an unfinished read.
+                // We still have two 0xAA in a row, so we'll resume from here, skipping to the next loop iteration.
+                break;
+            }
+
             buffer[buffer_index] = incoming_byte;
             buffer_index++;
 
