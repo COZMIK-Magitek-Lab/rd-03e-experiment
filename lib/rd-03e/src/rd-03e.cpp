@@ -45,6 +45,57 @@ bool rd03e_read_buffer() {
   return new_frame_ready;
 }
 
+bool rd03e_read_buffer2() {
+    bool new_frame_ready = false;
+    static uint8_t state = 0;
+    static uint8_t buffer_index = 0;
+    static uint8_t buffer[5];
+
+    while (Serial1.available() > 0) {
+        uint8_t incoming_byte = Serial1.read();
+
+        switch (state)
+        {
+        case 0:
+            if (incoming_byte == 0xAA) {
+                state = 1;
+            }
+            break;
+        case 1:
+            if (incoming_byte == 0xAA) {
+                state = 2;
+                buffer_index = 0;
+            }
+            else {
+                state = 0;
+            }
+            break;
+        case 2:
+            buffer[buffer_index] = incoming_byte;
+            buffer_index++;
+
+            if (buffer_index == 5) {
+                state = 0;
+                buffer_index = 0;
+
+                if (buffer[3]== 0x55 && buffer[4] == 0x55) {
+                    rx_state.frame_buffer[0] = buffer[0]; 
+                    rx_state.frame_buffer[1] = buffer[1];
+                    rx_state.frame_buffer[2] = buffer[2];
+                    new_frame_ready = true;
+                }
+            }
+            break;
+        
+        default:
+            state = 0;
+            buffer_index = 0;
+            break;
+        }
+    }
+    return new_frame_ready;
+}
+
 /**
  * @brief Parses the sensor data and saves it to the sensor read
  */
