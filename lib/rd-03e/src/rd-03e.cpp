@@ -16,7 +16,9 @@ void rd03e_init(int8_t rx_pin) {
 }
 
 
-void rd03e_read_buffer() {
+bool rd03e_read_buffer() {
+    bool new_frame_ready = false;
+
     while (Serial1.available() > 0) {
     // Read one byte at a time
     uint8_t incomingByte = Serial1.read();
@@ -28,6 +30,7 @@ void rd03e_read_buffer() {
       if (rx_state.prev_byte== 0x55) {
         rx_state.buffer_index = 0;
         parse_data();
+        new_frame_ready = true;
       }
     } else if (rx_state.reading_data) {
       rx_state.frame_buffer[rx_state.buffer_index] = incomingByte;
@@ -36,6 +39,8 @@ void rd03e_read_buffer() {
 
     rx_state.prev_byte = incomingByte;
   }
+
+  return new_frame_ready;
 }
 
 /**
