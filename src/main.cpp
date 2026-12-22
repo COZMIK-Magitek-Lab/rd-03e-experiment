@@ -32,9 +32,6 @@ void loop() {
     rd03e_reading sensor_data = rd03e_get_reading();
     display_data(sensor_data);
   }
-  else {
-    Serial.print("Meow, it did not work.");
-  }
   
   audio_alert();
 }
