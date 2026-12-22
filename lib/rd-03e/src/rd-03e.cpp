@@ -32,7 +32,7 @@ bool rd03e_read_buffer() {
         parse_data();
         new_frame_ready = true;
       }
-    } else if (rx_state.reading_data) {
+    } else if (rx_state.reading_data && rx_state.buffer_index < 3) {
       rx_state.frame_buffer[rx_state.buffer_index] = incomingByte;
       rx_state.buffer_index++;
     }
