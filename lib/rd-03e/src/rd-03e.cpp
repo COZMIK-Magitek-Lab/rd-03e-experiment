@@ -50,7 +50,7 @@ static void parse_data() {
     uint8_t status = rx_state.frame_buffer[0];
     uint16_t distance = rx_state.frame_buffer[1] | (rx_state.frame_buffer[2] << 8);
     sensor_reading.status = status;
-    sensor_reading.status = distance;
+    sensor_reading.distance = distance;
 }
 
 rd03e_reading rd03e_get_reading() {
