@@ -37,8 +37,9 @@ void rd03e_init(int8_t rx_pin);
  * The microcontroller typically handles putting that data in a buffer for you to read from later.
  * Reading from the buffer is usually pretty fast, so you don't have to worry about the while loop being used here holding up your program. * 
  * @warning This sensor sends a 7-byte packet at about 20 Hz. If you ignore reading the buffer long enough, you may drop incoming packets.
+ * @return Boolean indicating new data is available.
  */
-void rd03e_read_buffer();
+bool rd03e_read_buffer();
 
 /**
  * @brief Retreives the latest decoded sensor readings.
