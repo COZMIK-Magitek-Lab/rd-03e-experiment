@@ -1,6 +1,8 @@
 #include <Arduino.h>
 #include <rd-03e.hpp>
 
+static void parse_data();
+
 struct ParserState {
     uint8_t frame_buffer[3];
     uint8_t buffer_index = 0;
